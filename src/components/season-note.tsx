@@ -10,7 +10,19 @@ import { REPLAY_EVENT } from "@/components/season-intro-controller";
 export default function SeasonNote() {
   return (
     <p className="tak-season-note font-mono-eyebrow m-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-[0.16em] text-text-accent">
-      <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--text-accent)] shadow-[0_0_8px_var(--text-accent)]" />
+      <svg
+        aria-hidden="true"
+        viewBox="-14 -14 28 28"
+        className="h-3.5 w-3.5 drop-shadow-[0_0_5px_rgba(255,200,110,0.8)]"
+      >
+        <path
+          d="M0,-13L3.17,-4.37L12.36,-4.02L5.14,1.67L7.64,10.52L0,5.4L-7.64,10.52L-5.14,1.67L-12.36,-4.02L-3.17,-4.37Z"
+          fill="rgba(255,214,120,0.85)"
+          stroke="#ffe2a0"
+          strokeWidth="1.6"
+          strokeLinejoin="round"
+        />
+      </svg>
       <span data-for="christmas">Merry Christmas from Kakoba, Mbarara</span>
       <span data-for="new-year">Happy New Year from Kakoba, Mbarara</span>
       <button

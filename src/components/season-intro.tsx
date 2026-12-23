@@ -20,6 +20,12 @@ import SeasonIntroController from "@/components/season-intro-controller";
  * New Year adds the year in the same outline style, its last digit flickering
  * over to the new one like a sign changing.
  *
+ * At Christmas the logo also becomes a small cartoon of itself: the green T
+ * is the tree, so a star draws itself on top; the T's wire carries on as a
+ * string of fairy lights draped over A and K; and two Santa hats drop onto
+ * the dots of the i's in KiNSHiP. Then each language gets its own moment,
+ * one greeting at a time, before the whole scene dims away.
+ *
  * The markup is static and hidden by default. The inline script that follows
  * it runs before first paint and, only when it should play (in season, first
  * visit this session, motion allowed, or a ?season= preview), sets
@@ -42,19 +48,73 @@ try{seen=sessionStorage.getItem("tak:season-intro")==="1"}catch(e){}
 if(q||(!reduce&&!seen))d.setAttribute("data-season-intro","play");
 }catch(e){}})();`;
 
-function GreetingLine({ greetings }: { greetings: typeof CHRISTMAS_GREETINGS }) {
-  // Everything after the lead greeting, in one calm line.
+/* ---- Drawings, in the logo's own coordinates (viewBox 0 0 334 216). ---- */
+
+/** A five-point star sitting above the T, the tree-topper. */
+const STAR = (() => {
+  const [cx, cy, outer, inner] = [57, -23, 13, 5.4];
+  const pts = Array.from({ length: 10 }, (_, k) => {
+    const a = ((-90 + k * 36) * Math.PI) / 180;
+    const r = k % 2 ? inner : outer;
+    return `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
+  });
+  return `M${pts.join("L")}Z`;
+})();
+
+/** The fairy-light wire: out of the T's top corner, two swags over A and K,
+ *  then a loose end hanging past the K. Kept above the letters (A and K start
+ *  at y=36.6) so the bulbs never touch them. */
+type Pt = [number, number];
+const SWAGS: [Pt, Pt, Pt][] = [
+  [[112, 4], [160, 34], [206, 3]],
+  [[206, 3], [256, 34], [304, 5]],
+];
+const WIRE =
+  `M${SWAGS[0][0].join(",")}` +
+  SWAGS.map(([, c, e]) => `Q${c.join(",")} ${e.join(",")}`).join("") +
+  "Q318,4 323,20";
+
+const onQuad = ([a, c, e]: [Pt, Pt, Pt], t: number): Pt => {
+  const u = 1 - t;
+  return [
+    u * u * a[0] + 2 * u * t * c[0] + t * t * e[0],
+    u * u * a[1] + 2 * u * t * c[1] + t * t * e[1],
+  ];
+};
+
+const BULB_COLOURS = ["#ff5247", "#ffc94a", "#36d27c", "#fff0cf"];
+const BULBS: Pt[] = [
+  ...SWAGS.flatMap((swag) => [0.22, 0.5, 0.78].map((t) => onQuad(swag, t))),
+  [323, 20],
+];
+
+/** One C9 bulb hanging from (0,0): a socket, then a glass teardrop. */
+const BULB_GLASS =
+  "M0,3C3.3,3 4.1,6.8 2.6,10.3C1.8,12.2 0.8,13.5 0,13.9C-0.8,13.5 -1.8,12.2 -2.6,10.3C-4.1,6.8 -3.3,3 0,3Z";
+
+/** A Santa hat whose brim sits on (0,0), the top of an i's dot, its tip
+ *  flopping to the right with a bobble. */
+const HAT_BODY =
+  "M-6.2,-2.6C-5.4,-8.6 -1.4,-12.4 3.6,-12C7,-11.7 9.4,-10 10.4,-7.4C8.2,-8.3 5.8,-8 4.8,-6.4C4.2,-5.1 4.9,-3.8 6.2,-2.6Z";
+const I_DOTS: Pt[] = [
+  [68.83, 151.6],
+  [273.9, 151.6],
+];
+
+function Languages({ greetings }: { greetings: typeof CHRISTMAS_GREETINGS }) {
+  // Everything after the lead greeting, one language at a time, each with
+  // its name beneath it. They share one slot, so nothing shifts.
   return (
-    <p className="tak-si-langs">
+    <div className="tak-si-langs">
       {greetings.slice(1).map((g, i) => (
-        <span key={g.lang}>
-          {i > 0 && <span aria-hidden="true" className="tak-si-dot">·</span>}
-          <span lang={g.lang} title={g.language}>
+        <p key={g.lang} className="tak-si-lang" style={{ ["--n" as string]: i }}>
+          <span className="tak-si-lang-text" lang={g.lang}>
             {g.text}
           </span>
-        </span>
+          <span className="tak-si-lang-name">{g.language}</span>
+        </p>
       ))}
-    </p>
+    </div>
   );
 }
 
@@ -109,14 +169,48 @@ export default function SeasonIntro() {
                 style={{ ["--i" as string]: i }}
               />
             ))}
+
+            {/* Christmas only: the T becomes the tree. */}
+            <g className="tak-si-xmas" aria-hidden="true">
+              <path d={STAR} pathLength={1} className="tak-si-star" />
+
+              <path d={WIRE} pathLength={1} className="tak-si-wire" />
+              {BULBS.map(([x, y], i) => (
+                <g
+                  key={i}
+                  transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${i % 2 ? 9 : -9})`}
+                >
+                  <g
+                    className="tak-si-bulb"
+                    style={{
+                      ["--i" as string]: i,
+                      ["--c" as string]: BULB_COLOURS[i % BULB_COLOURS.length],
+                    }}
+                  >
+                    <rect x={-1.7} y={-0.4} width={3.4} height={3.8} rx={0.6} className="tak-si-socket" />
+                    <path d={BULB_GLASS} className="tak-si-glass" />
+                  </g>
+                </g>
+              ))}
+
+              {I_DOTS.map(([x, y], i) => (
+                <g key={i} transform={`translate(${x} ${y})`}>
+                  <g className="tak-si-hat" style={{ ["--i" as string]: i }}>
+                    <path d={HAT_BODY} className="tak-si-hat-body" />
+                    <rect x={-7.4} y={-3.4} width={14.8} height={3.8} rx={1.9} className="tak-si-hat-fur" />
+                    <circle cx={10.6} cy={-7.2} r={2.3} className="tak-si-hat-fur" />
+                  </g>
+                </g>
+              ))}
+            </g>
           </svg>
 
           <div className="tak-si-copy tak-si-copy-christmas">
             <p className="tak-si-greeting" lang="en">
               Merry Christmas
             </p>
-            <GreetingLine greetings={CHRISTMAS_GREETINGS} />
             <p className="tak-si-from">from Kakoba, Mbarara</p>
+            <Languages greetings={CHRISTMAS_GREETINGS} />
           </div>
 
           <div className="tak-si-copy tak-si-copy-new-year">
@@ -134,7 +228,8 @@ export default function SeasonIntro() {
             <p className="tak-si-greeting" lang="en">
               Happy New Year
             </p>
-            <GreetingLine greetings={NEW_YEAR_GREETINGS} />
+            <p className="tak-si-from">from Kakoba, Mbarara</p>
+            <Languages greetings={NEW_YEAR_GREETINGS} />
           </div>
         </div>
 

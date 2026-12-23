@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /** Total length of each timeline in app/season.css, outro included. */
-const DURATION_MS = { christmas: 5200, "new-year": 6400 } as const;
+const DURATION_MS = { christmas: 13600, "new-year": 12000 } as const;
 const SKIP_FADE_MS = 420;
 export const REPLAY_EVENT = "tak:season-replay";
 
@@ -42,7 +42,7 @@ export default function SeasonIntroController() {
       const mode = root.getAttribute("data-season") as keyof typeof DURATION_MS | null;
       if (!mode || root.getAttribute("data-season-intro") !== "play") return;
       window.clearTimeout(timer);
-      timer = window.setTimeout(end, DURATION_MS[mode] ?? 5200);
+      timer = window.setTimeout(end, DURATION_MS[mode] ?? 13600);
     };
 
     const replay = () => {

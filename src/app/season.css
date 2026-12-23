@@ -1,11 +1,14 @@
 /*
  * Seasonal intro, "Switching on the lights". Markup: components/season-intro.tsx.
  *
- * Christmas timeline (5.2s): faint tubes 0-0.4 / current along the T 0.35-1.35 /
+ * Christmas timeline (13.6s): faint tubes 0-0.4 / current along the T 0.35-1.35 /
  * T lit 0.9 / A K lit 1.3 / K-i-N-S-H-i-P ignite 1.45 + 0.12s each /
- * warm haze 1.6 / greeting 2.35 / languages 2.75 / outro 4.45-5.2.
- * New Year (6.4s): same lights, then the year 2.3, last digit changes
- * 3.2-3.95, greeting 3.9, languages 4.2, outro 5.65-6.4.
+ * warm haze 1.6 / star drawn 2.0 / fairy-light wire 2.3, bulbs 2.75 + 0.14s
+ * each / Santa hats drop 3.3 and 3.5 / "Merry Christmas" 3.3 / from 3.9 /
+ * five languages, one at a time, 4.6 + 1.6s each / slow dim-out 12.2-13.6.
+ * New Year (12s): same lights, then the year 2.3, last digit changes
+ * 3.2-3.95, greeting 3.9, from 4.3, four languages 4.6 + 1.6s each,
+ * dim-out 10.6-12.
  * The intro is always a night scene, whichever theme the site is in.
  */
 
@@ -27,11 +30,11 @@ html[data-season-intro] .tak-si {
   background: #050605;
   color: #fff;
   cursor: pointer;
-  animation: tak-si-out 0.75s ease-in 4.45s forwards;
+  animation: tak-si-out 1.4s ease-in-out 12.2s forwards;
 }
 
 html[data-season="new-year"][data-season-intro] .tak-si {
-  animation-delay: 5.65s;
+  animation-delay: 10.6s;
 }
 
 html[data-season-intro="leaving"] .tak-si {
@@ -57,11 +60,11 @@ html[data-season-intro="leaving"] .tak-si {
   gap: clamp(28px, 5vh, 48px);
   padding: 24px;
   text-align: center;
-  animation: tak-si-drift 0.75s ease-in 4.45s forwards;
+  animation: tak-si-drift 1.4s ease-in-out 12.2s forwards;
 }
 
 html[data-season="new-year"] .tak-si-stage {
-  animation-delay: 5.65s;
+  animation-delay: 10.6s;
 }
 
 .tak-si-logo {
@@ -151,45 +154,124 @@ html[data-season="new-year"] .tak-si-copy-new-year {
   line-height: 1.02;
   letter-spacing: -0.02em;
   opacity: 0;
-  animation: tak-si-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 2.35s forwards;
+  animation: tak-si-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 3.3s forwards;
 }
 html[data-season="new-year"] .tak-si-greeting {
   font-size: clamp(28px, 4.4vw, 52px);
   animation-delay: 3.9s;
 }
 
-.tak-si-langs {
-  margin: 0;
-  max-width: 760px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: clamp(12px, 1.25vw, 15px);
-  letter-spacing: 0.04em;
-  line-height: 1.9;
-  color: rgba(255, 255, 255, 0.62);
-  opacity: 0;
-  animation: tak-si-rise 0.8s ease-out 2.75s forwards;
-}
-html[data-season="new-year"] .tak-si-langs {
-  animation-delay: 4.2s;
-}
-/* Wrap between languages, never inside a phrase. */
-.tak-si-langs > span {
-  white-space: nowrap;
-}
-.tak-si-dot {
-  margin: 0 0.7em;
-  color: #5fa968;
-}
-
 .tak-si-from {
-  margin: 6px 0 0;
+  margin: 0;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #5fa968;
   opacity: 0;
-  animation: tak-si-rise 0.8s ease-out 3s forwards;
+  animation: tak-si-rise 0.8s ease-out 3.9s forwards;
+}
+html[data-season="new-year"] .tak-si-from {
+  animation-delay: 4.3s;
+}
+
+/* One language at a time. All of them share one slot (a grid cell), so the
+   layout never moves; each fades up, holds, and drifts away for the next. */
+.tak-si-langs {
+  display: grid;
+  margin-top: clamp(8px, 2vh, 20px);
+  min-height: 64px;
+}
+.tak-si-lang {
+  grid-area: 1 / 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: tak-si-turn 1.6s ease-in-out calc(4.6s + var(--n) * 1.6s) forwards;
+}
+.tak-si-lang-text {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(22px, 2.8vw, 32px);
+  letter-spacing: -0.01em;
+  color: #fff3df;
+  white-space: nowrap;
+  text-shadow: 0 0 18px rgba(255, 200, 130, 0.35);
+}
+.tak-si-lang-name {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---- Christmas drawings ---- */
+.tak-si-xmas {
+  display: none;
+}
+html[data-season="christmas"] .tak-si-xmas {
+  display: inline;
+}
+
+/* The star on the tree: traced in neon, then filled with light. */
+.tak-si-star {
+  fill: rgba(255, 214, 120, 0);
+  stroke: #ffe2a0;
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 3px rgba(255, 226, 160, 0.95)) drop-shadow(0 0 12px rgba(255, 190, 90, 0.7));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    tak-si-draw 0.9s ease-in-out 2s forwards,
+    tak-si-star-fill 0.6s ease-out 2.85s forwards,
+    tak-si-star-glow 2.6s ease-in-out 3.5s infinite;
+}
+
+/* The T's wire carries on as a string of fairy lights. */
+.tak-si-wire {
+  fill: none;
+  stroke: #2f6b43;
+  stroke-width: 1.1px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tak-si-draw 0.9s ease-in-out 2.3s forwards;
+}
+.tak-si-socket {
+  fill: #3b4a3f;
+}
+.tak-si-glass {
+  fill: var(--c);
+}
+.tak-si-bulb {
+  opacity: 0;
+  filter: drop-shadow(0 0 2px var(--c)) drop-shadow(0 0 7px var(--c));
+  animation:
+    tak-si-ignite 0.5s linear calc(2.75s + var(--i) * 0.14s) forwards,
+    tak-si-twinkle 2.2s ease-in-out calc(3.9s + var(--i) * 0.37s) infinite;
+}
+
+/* Two Santa hats land on the dots of the i's. */
+.tak-si-hat {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: tak-si-hat-drop 0.75s cubic-bezier(0.3, 0.7, 0.4, 1) calc(3.3s + var(--i) * 0.2s) forwards;
+}
+.tak-si-hat-body {
+  fill: #e5463d;
+  filter: drop-shadow(0 0 4px rgba(255, 80, 60, 0.55));
+}
+.tak-si-hat-fur {
+  fill: #fff8ee;
+  filter: drop-shadow(0 0 3px rgba(255, 240, 220, 0.8));
 }
 
 /* The year, in the logo's outline-tube style. */
@@ -295,6 +377,32 @@ html[data-season="new-year"] .tak-season-note [data-for="new-year"] {
 @keyframes tak-si-rise {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
+}
+@keyframes tak-si-turn {
+  0% { opacity: 0; transform: translateY(8px); filter: blur(6px); }
+  22% { opacity: 1; transform: none; filter: blur(0); }
+  76% { opacity: 1; transform: none; filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-6px); filter: blur(6px); }
+}
+@keyframes tak-si-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tak-si-star-fill {
+  to { fill: rgba(255, 214, 120, 0.9); }
+}
+@keyframes tak-si-star-glow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.82; }
+}
+@keyframes tak-si-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes tak-si-hat-drop {
+  0% { opacity: 0; transform: translateY(-24px) rotate(-16deg); }
+  55% { opacity: 1; transform: translateY(1.2px) rotate(5deg); }
+  78% { transform: translateY(-0.8px) rotate(-2deg); }
+  100% { opacity: 1; transform: none; }
 }
 @keyframes tak-si-out {
   to { opacity: 0; visibility: hidden; }
