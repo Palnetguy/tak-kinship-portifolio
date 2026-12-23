@@ -16,6 +16,7 @@ import Testimonials from "@/components/testimonials";
 import { ICONS } from "@/components/icons";
 import { PlusField, DotField, TriangleMark, Glow } from "@/components/decor";
 import FloatObject from "@/components/float-object";
+import SeasonalGreeting from "@/components/seasonal-greeting";
 import { getLiveProjects, getPublishedWebsiteContent } from "@/lib/tak-api";
 import {
   problems,
@@ -131,6 +132,10 @@ export default async function Page() {
             depth={10}
           />
         </Section>
+
+        {/* Seasonal greeting. Renders only 15 Dec – 7 Jan (East Africa Time)
+            and removes itself afterwards; see lib/seasonal.ts. */}
+        <SeasonalGreeting />
 
         {/* Problem. Cards are 432 x 311 at a 24px gap, each centred on a lined
             icon; the reference's heading carries no green run. */}
