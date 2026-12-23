@@ -59,7 +59,7 @@ export default function NavBar() {
             alt="TAK Kinship"
             width={80}
             height={50}
-            className="h-[50px] w-auto dark-logo"
+            className="tak-nav-logo h-[50px] w-auto dark-logo"
           />
         </Link>
 

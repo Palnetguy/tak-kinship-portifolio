@@ -16,6 +16,7 @@ import Testimonials from "@/components/testimonials";
 import { ICONS } from "@/components/icons";
 import { PlusField, DotField, TriangleMark, Glow } from "@/components/decor";
 import FloatObject from "@/components/float-object";
+import SeasonNote from "@/components/season-note";
 import { getLiveProjects, getPublishedWebsiteContent } from "@/lib/tak-api";
 import {
   problems,
@@ -59,6 +60,7 @@ export default async function Page() {
 
           <div className="relative flex items-center justify-between gap-12 py-20">
             <div className="flex flex-col items-start gap-6 text-left">
+              <SeasonNote />
               <h1 className="font-display m-0 max-w-[560px] text-4xl font-bold leading-tight md:text-[67px] md:leading-[1.1]">
                 {homeHero?.heading || "Website content is not published yet."}
               </h1>
