@@ -183,7 +183,7 @@ export default async function Page() {
               {/* Counted, not typed. Once the roster can come from the API a
                   hardcoded "Six" is a sentence that goes wrong the first time
                   Martin hires someone. */}
-              {team.length} people in Uganda building software for the region.
+              {roster.length} people in Uganda building software for the region.
               In their own words.
             </p> : null}
             {team.length ? <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
