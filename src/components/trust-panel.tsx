@@ -5,25 +5,29 @@
  * The build had this as a bare `border-t` with two paragraphs, which is 268px
  * of the section's 548px shortfall on its own.
  *
- * ON THE LOGOS: KingFizzy confirmed on 2026-08-08 that the reference export is
- * the source of truth for this row and that nothing in it is to be removed, so
- * the five wordmarks are the design's own. They were cut from
- * ~/Downloads/David/Home/Home.png at the measured band (y 5670-5733, runs at
- * x 167.8, 417.0, 685.8, 930.8 and 1164.8) and alpha-keyed off the panel fill
- * so the same asset works on both themes: white ink in dark, inverted in
- * light.
- *
- * These are third-party trademarks presented in a "why trust us" row, so they
- * read to a visitor as TAK's clients. That is his call and he has made it;
- * flagged once, not re-litigated here.
+ * ON THE LOGOS: these are TAK's real clients, each one a project on the
+ * Portfolio page (confirmed by Martin, 2026-12-23). They replace the
+ * Google / Pinterest / Stripe / reddit / Spotify wordmarks that came over from
+ * the design mockup, which visitors read as TAK's clients and were not.
+ * Each logo is the client's own artwork, trimmed and sized to 112px tall
+ * (2x the 56px it shows at), kept in its own colours, with the client's name
+ * beneath it. Projector23's mark is white, so it alone takes `dark-logo` to
+ * turn dark in the light theme.
  */
 
-const CLIENT_MARKS: { name: string; src: string; w: number; h: number }[] = [
-  { name: "Google", src: "/clients/google.png", w: 180, h: 69 },
-  { name: "Pinterest", src: "/clients/pinterest.png", w: 180, h: 69 },
-  { name: "Stripe", src: "/clients/stripe.png", w: 140, h: 69 },
-  { name: "reddit", src: "/clients/reddit.png", w: 148, h: 69 },
-  { name: "Spotify", src: "/clients/spotify.png", w: 178, h: 69 },
+const CLIENT_MARKS: {
+  name: string;
+  src: string;
+  w: number;
+  h: number;
+  /** White artwork that needs inverting in the light theme. */
+  invertInLight?: boolean;
+}[] = [
+  { name: "Projector23", src: "/clients/projector23.png", w: 125, h: 112, invertInLight: true },
+  { name: "St. Teresa Education Centre", src: "/clients/st-teresa.png", w: 103, h: 112 },
+  { name: "Tasse FM", src: "/clients/tasse-fm.png", w: 112, h: 112 },
+  { name: "Desn", src: "/clients/desn.png", w: 96, h: 112 },
+  { name: "Telxul", src: "/clients/telxul.png", w: 398, h: 112 },
 ];
 
 export default function TrustPanel({
@@ -73,8 +77,11 @@ export default function TrustPanel({
           client names. The panel's own `overflow-hidden` clips the track, and
           the mask fades both ends so a logo dissolves at the edge instead of
           being sliced by the panel border. */}
+      <p className="font-mono-eyebrow relative m-0 mt-12 text-[11px] font-medium tracking-[0.16em] text-text-accent uppercase lg:mt-[64px]">
+        Clients we&rsquo;ve built for
+      </p>
       <div
-        className="relative mt-[76px] overflow-hidden"
+        className="relative mt-6 overflow-hidden"
         style={{
           maskImage:
             "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
@@ -87,18 +94,30 @@ export default function TrustPanel({
             CLIENT_MARKS.map((mark) => (
               <li
                 key={`${copy}-${mark.name}`}
-                className="flex shrink-0 items-center px-10"
+                className="flex shrink-0 flex-col items-center gap-3 px-8 sm:px-10"
                 aria-hidden={copy === 1 || undefined}
               >
-                <img
-                  src={mark.src}
-                  alt={copy === 0 ? mark.name : ""}
-                  width={mark.w}
-                  height={mark.h}
-                  loading="lazy"
-                  decoding="async"
-                  className="dark-logo h-[42px] w-auto opacity-80 transition-opacity duration-300 hover:opacity-100"
-                />
+                {/* Every logo sits in the same-height box so the names line
+                    up. A wide mark is drawn shorter than a square one
+                    (height / sqrt(aspect)), so each carries about the same
+                    visual weight instead of the widest one dominating. */}
+                <span className="flex h-[48px] items-center [--logo-h:48px] sm:h-[56px] sm:[--logo-h:56px]">
+                  <img
+                    src={mark.src}
+                    alt=""
+                    width={mark.w}
+                    height={mark.h}
+                    loading="lazy"
+                    decoding="async"
+                    style={{
+                      height: `calc(var(--logo-h) * ${(1 / Math.sqrt(Math.max(mark.w / mark.h, 1))).toFixed(3)})`,
+                    }}
+                    className={`w-auto ${mark.invertInLight ? "dark-logo" : ""}`}
+                  />
+                </span>
+                <span className="font-mono-eyebrow whitespace-nowrap text-[10px] tracking-[0.16em] text-text-muted uppercase">
+                  {mark.name}
+                </span>
               </li>
             )),
           )}
