@@ -93,7 +93,7 @@ export default async function ContactPage() {
         <Section pt={0} pb={40}>
           <div className="overflow-hidden rounded-2xl border border-border-subtle bg-elevated">
             <div className="grid grid-cols-1 lg:grid-cols-2">
-              <div className="p-10">
+              <div className="p-5 sm:p-8 lg:p-10">
                 <h2 className="font-display m-0 text-2xl font-bold">
                   Let&rsquo;s connect
                 </h2>
@@ -122,7 +122,7 @@ export default async function ContactPage() {
                   read as sitting slightly too far left against the form. This
                   offsets the artwork, not the grid, so the card's outer edges
                   stay flush with every other section. */}
-              <div className="relative min-h-[300px] translate-x-[12px]">
+              <div className="relative mx-5 mb-5 min-h-[240px] sm:mx-8 sm:mb-8 sm:min-h-[300px] lg:m-0 lg:translate-x-[12px]">
                 <video
                   className="h-full w-full rounded-xl object-cover motion-reduce:hidden"
                   poster="/contact/circuit-panel.jpg"
@@ -157,9 +157,9 @@ export default async function ContactPage() {
               <OfficeMap />
             </div>
 
-            <div className="rounded-2xl border border-border-subtle bg-elevated p-8">
+            <div className="rounded-2xl border border-border-subtle bg-elevated p-6 sm:p-8">
               <h2 className="font-display m-0 mb-7 text-xl font-bold">
-                To Get us
+                Get in touch
               </h2>
               {liveInfo ? <ul className="m-0 flex list-none flex-col gap-6 p-0">
                 {rows.map((row) => (

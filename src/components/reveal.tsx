@@ -30,10 +30,11 @@ function getSharedObserver() {
 
 export default function Reveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
+  // Always start hidden so server and client markup match. Reduced-motion
+  // visitors never wait on this state: the motion-reduce classes below show
+  // the content outright. (Starting from matchMedia here made hydration keep
+  // the server's hidden classes, so those visitors saw an empty page.)
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
@@ -62,7 +63,7 @@ export default function Reveal({ children }: { children: ReactNode }) {
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
+      className={`transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
         visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
       }`}
     >

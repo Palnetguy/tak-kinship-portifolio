@@ -88,7 +88,7 @@ export function CodeBlockDecor({
   return (
     <div
       aria-hidden
-      className={`pointer-events-none absolute ${className ?? ""}`}
+      className={`pointer-events-none absolute max-lg:hidden ${className ?? ""}`}
       style={{ width: size, height: size, opacity }}
     >
       <div
@@ -143,7 +143,7 @@ export function PlusField({
   return (
     <svg
       aria-hidden
-      className={`pointer-events-none absolute ${className ?? ""}`}
+      className={`pointer-events-none absolute max-lg:hidden ${className ?? ""}`}
       width={cols * 34}
       height={rows * 34}
       viewBox={`0 0 ${cols * 34} ${rows * 34}`}
@@ -203,7 +203,7 @@ export function DotField({
   return (
     <svg
       aria-hidden
-      className={`pointer-events-none absolute ${className ?? ""}`}
+      className={`pointer-events-none absolute max-lg:hidden ${className ?? ""}`}
       width={width}
       height={height}
       viewBox={`0 0 ${width} ${height}`}
@@ -257,7 +257,7 @@ export function TriangleMark({
   return (
     <span
       aria-hidden
-      className={`pointer-events-none absolute block ${className ?? ""}`}
+      className={`pointer-events-none absolute block max-lg:hidden ${className ?? ""}`}
       style={{ width: size, height: size, transform: `rotate(${rotate}deg)` }}
     >
       <svg

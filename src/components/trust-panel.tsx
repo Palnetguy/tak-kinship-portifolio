@@ -36,7 +36,7 @@ export default function TrustPanel({
   quote?: string;
 }) {
   return (
-    <div className="relative mt-[34px] flex min-h-[365px] flex-col justify-center overflow-hidden rounded-2xl border border-border-subtle bg-elevated px-10 py-12">
+    <div className="relative mt-[34px] flex flex-col justify-center overflow-hidden rounded-2xl border border-border-subtle bg-elevated px-5 py-8 sm:px-8 sm:py-10 md:min-h-[365px] lg:px-10 lg:py-12">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full"

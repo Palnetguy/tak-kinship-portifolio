@@ -99,7 +99,7 @@ export default function PortfolioGrid({
                 data-filter={filter}
                 onClick={() => setActive(filter)}
                 aria-pressed={on}
-                className={`relative cursor-pointer rounded-full border-0 bg-transparent px-5 py-2 text-sm transition-colors duration-300 motion-reduce:transition-none ${
+                className={`relative cursor-pointer rounded-full border-0 bg-transparent px-4 py-2 text-sm sm:px-5 transition-colors duration-300 motion-reduce:transition-none ${
                   on
                     ? "font-medium text-text-on-accent"
                     : "text-text-secondary hover:text-text-primary"

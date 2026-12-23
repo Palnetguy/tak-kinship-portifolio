@@ -26,7 +26,7 @@ export default function Card({
   const Icon = icon ? ICONS[icon] : null;
 
   return (
-    <div className="flex min-h-[311px] flex-col items-center justify-center gap-4 rounded-xl border border-border-subtle bg-surface px-8 py-10 text-center tak-hover-glow">
+    <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-border-subtle bg-surface px-6 py-8 sm:px-8 sm:py-10 md:min-h-[311px] text-center tak-hover-glow">
       {Icon && (
         <span aria-hidden className="mb-2 text-text-accent">
           <Icon className="h-8 w-8" />
