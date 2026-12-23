@@ -14,7 +14,7 @@ import { PlusField, TriangleMark, Glow } from "@/components/decor";
 import FloatObject from "@/components/float-object";
 import {
   aboutHero,
-  ceo,
+  founderNote,
   differentiators,
   experience,
 } from "@/lib/about";
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
  */
 export default async function Page() {
   const roster = (await getLiveTeam()) ?? [];
-  const liveCeo =
+  const liveFounder =
     roster.find((member) => member.name.toLowerCase().includes("martin")) ??
     null;
-  const ceoImage = liveCeo?.image || "";
+  const founderImage = liveFounder?.image || "";
 
   return (
     <>
@@ -101,17 +101,17 @@ export default async function Page() {
           </Reveal>
         </Section>
 
-        {/* A word from our CEO. Real, named and attributable, which is the
+        {/* A word from our Founder & Chairman. Real, named and attributable, which is the
             single strongest thing the live site has that the rebuild did not. */}
         <Section pt={0} pb={160}>
           <Glow className="right-0 top-10" size={520} strength={0.14} />
           <Reveal>
             <div className="flex flex-col items-center gap-10 rounded-2xl border border-border-subtle bg-elevated p-8 md:p-12 lg:flex-row lg:items-start lg:gap-14">
               <div className="w-[220px] shrink-0">
-                {ceoImage ? (
+                {founderImage ? (
                   <Image
-                    src={ceoImage}
-                    alt={`${ceo.name}, ${ceo.role} of TAK Kinship`}
+                    src={founderImage}
+                    alt={`${founderNote.name}, ${founderNote.role} of TAK Kinship`}
                     width={520}
                     height={520}
                     className="h-auto w-full rounded-xl object-cover"
@@ -125,13 +125,13 @@ export default async function Page() {
               </div>
               <div className="flex flex-col items-start">
                 <p className="font-mono-eyebrow m-0 mb-4 text-xs font-medium tracking-[0.18em] text-text-accent uppercase">
-                  {ceo.eyebrow}
+                  {founderNote.eyebrow}
                 </p>
                 <h2 className="font-display m-0 text-2xl font-bold tracking-tight md:text-[30px]">
-                  {ceo.name}
+                  {founderNote.name}
                 </h2>
-                <p className="m-0 mb-6 text-[13px] text-text-muted">{ceo.role}</p>
-                {ceo.quote.map((p) => (
+                <p className="m-0 mb-6 text-[13px] text-text-muted">{founderNote.role}</p>
+                {founderNote.quote.map((p) => (
                   <p
                     key={p.slice(0, 24)}
                     className="m-0 mb-4 max-w-[640px] text-[15px] leading-relaxed text-text-secondary last:mb-0"
