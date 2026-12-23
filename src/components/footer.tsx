@@ -80,7 +80,7 @@ export default async function Footer() {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1344px] px-12 pt-16 pb-10">
+      <div className="relative mx-auto max-w-[1344px] px-5 pt-16 pb-10 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
           <div>
             <Link

@@ -52,7 +52,7 @@ export default function NavBar() {
 
   return (
     <nav className="fixed top-0 right-0 left-0 z-50 border-b border-border-subtle bg-bg-canvas">
-      <div className="mx-auto flex h-[72px] max-w-[1344px] items-center justify-between px-12">
+      <div className="mx-auto flex h-[72px] max-w-[1344px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link href="/" className="shrink-0 no-underline" aria-label="TAK Kinship, home">
           <img
             src="/tak-logo.png"
@@ -63,7 +63,7 @@ export default function NavBar() {
           />
         </Link>
 
-        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 md:flex">
+        <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 lg:flex">
           {links.map((l) => {
             const on = isActive(l.href);
             return (
@@ -83,7 +83,7 @@ export default function NavBar() {
           })}
         </div>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-4 lg:flex">
           <ThemeToggle />
           <Button variant="primary" size="sm" href="/contact">
             Start a Project
@@ -94,14 +94,14 @@ export default function NavBar() {
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
           aria-expanded={open}
-          className="cursor-pointer rounded-full border border-border-subtle bg-transparent p-3 text-text-primary md:hidden"
+          className="cursor-pointer rounded-full border border-border-subtle bg-transparent p-3 text-text-primary lg:hidden"
         >
           {open ? <CloseIcon className="h-4 w-4" /> : <MenuIcon className="h-4 w-4" />}
         </button>
       </div>
 
       <div
-        className="overflow-hidden transition-all duration-200 md:hidden"
+        className="overflow-hidden transition-all duration-200 lg:hidden"
         // Sized to the open drawer's real content: four links (Home added
         // 2026-08-10) at pt-5 + gap-4 each, plus the CTA and the theme toggle.
         // The previous 340 ceiling was set for three links and would clip the
@@ -110,7 +110,7 @@ export default function NavBar() {
         // still defines the drawer's resting height.
         style={{ maxHeight: open ? "400px" : "0px" }}
       >
-        <div className="flex flex-col gap-4 border-t border-border-subtle px-12 pb-5">
+        <div className="flex flex-col gap-4 border-t border-border-subtle px-5 pb-5 sm:px-8">
           {links.map((l) => {
             const on = isActive(l.href);
             return (
@@ -128,7 +128,7 @@ export default function NavBar() {
             );
           })}
           {/* The CTA is repeated here on purpose. On desktop it lives in the
-              right-hand cluster, which is `hidden md:flex`, so dropping the
+              right-hand cluster, which is `hidden lg:flex`, so dropping the
               Contact link without adding it back below would have left
               /contact with no route at all from a phone. */}
           <Button

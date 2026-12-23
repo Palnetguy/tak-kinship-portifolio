@@ -66,7 +66,7 @@ function StaticFallback() {
       width={1769}
       height={709}
       loading="lazy"
-      className="block h-full w-full object-cover"
+      className="block h-full min-h-[240px] w-full object-cover sm:min-h-[300px]"
     />
   );
 }
@@ -121,7 +121,7 @@ export default function OfficeMap() {
       ref={ref}
       role="img"
       aria-label={`Map showing TAK Kinship in ${QUERY}`}
-      className="block h-full min-h-[354px] w-full"
+      className="block h-full min-h-[280px] w-full sm:min-h-[354px]"
     />
   );
 }

@@ -42,7 +42,7 @@ export default function ServiceCard({
       <button
         onClick={() => detail && setOpen(true)}
         aria-label={`${title}, learn more`}
-        className="group relative flex min-h-[310px] cursor-pointer flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface p-7 text-left tak-hover-glow"
+        className="group relative flex cursor-pointer lg:min-h-[310px] flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface p-7 text-left tak-hover-glow"
       >
         <div
           aria-hidden

@@ -109,8 +109,8 @@ export default async function Page() {
         <Section pt={0} pb={160}>
           <Glow className="right-0 top-10" size={520} strength={0.14} />
           <Reveal>
-            <div className="flex flex-col items-center gap-10 rounded-2xl border border-border-subtle bg-elevated p-8 md:p-12 lg:flex-row lg:items-start lg:gap-14">
-              <div className="w-[220px] shrink-0">
+            <div className="flex flex-col items-start gap-8 rounded-2xl border border-border-subtle bg-elevated p-5 sm:p-8 md:p-12 lg:flex-row lg:gap-14">
+              <div className="w-[140px] shrink-0 sm:w-[180px] lg:w-[220px]">
                 {founderImage ? (
                   <Image
                     src={founderImage}

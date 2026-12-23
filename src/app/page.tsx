@@ -53,12 +53,12 @@ export default async function Page() {
             visible at all. They are still exported from decor.tsx and still
             used verbatim on the Services hero, so nothing from the reference
             is lost, and reinstating them here is a one-line change. */}
-        <Section className="min-h-[779px]" pt={43} pb={62}>
+        <Section className="lg:min-h-[779px]" pt={43} pb={62}>
           <Glow className="right-24 top-10" size={560} strength={0.14} />
           <Glow className="left-40 bottom-8" size={420} strength={0.08} />
           <PlusField className="bottom-4 left-0" rows={1} cols={5} />
 
-          <div className="relative flex items-center justify-between gap-12 py-20">
+          <div className="relative flex items-center justify-between gap-12 py-8 sm:py-12 lg:py-20">
             <div className="flex flex-col items-start gap-6 text-left">
               <SeasonNote />
               <h1 className="font-display m-0 max-w-[560px] text-4xl font-bold leading-tight md:text-[67px] md:leading-[1.1]">
