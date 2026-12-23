@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./season.css";
 import SiteBackdrop from "@/components/site-backdrop";
 import BackToTop from "@/components/back-to-top";
+import SeasonIntro from "@/components/season-intro";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -43,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col">
+        <SeasonIntro />
         <SiteBackdrop />
         {children}
         <BackToTop />

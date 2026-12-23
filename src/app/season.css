@@ -1,0 +1,304 @@
+/*
+ * Seasonal intro, "Switching on the lights". Markup: components/season-intro.tsx.
+ *
+ * Christmas timeline (5.2s): faint tubes 0-0.4 / current along the T 0.35-1.35 /
+ * T lit 0.9 / A K lit 1.3 / K-i-N-S-H-i-P ignite 1.45 + 0.12s each /
+ * warm haze 1.6 / greeting 2.35 / languages 2.75 / outro 4.45-5.2.
+ * New Year (6.4s): same lights, then the year 2.3, last digit changes
+ * 3.2-3.95, greeting 3.9, languages 4.2, outro 5.65-6.4.
+ * The intro is always a night scene, whichever theme the site is in.
+ */
+
+.tak-si {
+  display: none;
+}
+
+html[data-season-intro] {
+  overflow: hidden;
+}
+
+html[data-season-intro] .tak-si {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050605;
+  color: #fff;
+  cursor: pointer;
+  animation: tak-si-out 0.75s ease-in 4.45s forwards;
+}
+
+html[data-season="new-year"][data-season-intro] .tak-si {
+  animation-delay: 5.65s;
+}
+
+html[data-season-intro="leaving"] .tak-si {
+  animation: tak-si-out 0.42s ease-in forwards;
+}
+
+.tak-si-haze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 42% 36% at 50% 44%, rgba(255, 196, 120, 0.1), transparent 70%),
+    radial-gradient(ellipse 30% 26% at 50% 40%, rgba(46, 170, 90, 0.08), transparent 70%);
+  animation: tak-si-fade-in 1.6s ease-out 1.6s forwards;
+}
+
+.tak-si-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 5vh, 48px);
+  padding: 24px;
+  text-align: center;
+  animation: tak-si-drift 0.75s ease-in 4.45s forwards;
+}
+
+html[data-season="new-year"] .tak-si-stage {
+  animation-delay: 5.65s;
+}
+
+.tak-si-logo {
+  width: clamp(220px, 38vw, 430px);
+  height: auto;
+  overflow: visible;
+}
+
+/* Unlit tubes. */
+.tak-si-unlit {
+  opacity: 0;
+  animation: tak-si-to-faint 0.4s ease-out forwards;
+}
+.tak-si-unlit path {
+  fill: rgba(255, 255, 255, 0.9);
+}
+.tak-si-unlit .tak-si-tube {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.35px;
+  stroke-miterlimit: 10;
+}
+
+/* Current along the T's wire. */
+.tak-si-spark {
+  fill: none;
+  stroke: #fff8ea;
+  stroke-width: 3.2px;
+  stroke-linecap: round;
+  stroke-dasharray: 0.07 1;
+  stroke-dashoffset: 1.07;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px rgba(255, 205, 130, 0.9));
+  animation: tak-si-current 1s cubic-bezier(0.55, 0, 0.35, 1) 0.35s forwards;
+}
+.tak-si-spark-2 {
+  animation-delay: 0.45s;
+}
+
+.tak-si-t {
+  opacity: 0;
+  animation: tak-si-ignite 0.55s linear 0.9s forwards;
+}
+.tak-si-t-outer {
+  fill: #1d9548;
+  filter: drop-shadow(0 0 10px rgba(46, 190, 100, 0.55));
+}
+.tak-si-t-inner {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px rgba(255, 226, 180, 0.8));
+}
+
+.tak-si-ak {
+  opacity: 0;
+  fill: #1d9548;
+  filter: drop-shadow(0 0 14px rgba(46, 190, 100, 0.6));
+  animation: tak-si-ignite 0.55s linear 1.3s forwards;
+}
+
+.tak-si-lit {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 2.6px;
+  stroke-miterlimit: 10;
+  opacity: 0;
+  filter: drop-shadow(0 0 3px rgba(255, 240, 210, 0.95)) drop-shadow(0 0 14px rgba(255, 190, 110, 0.55));
+  animation: tak-si-ignite 0.5s linear calc(1.45s + var(--i) * 0.12s) forwards;
+}
+
+/* Copy. */
+.tak-si-copy {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+html[data-season="christmas"] .tak-si-copy-christmas,
+html[data-season="new-year"] .tak-si-copy-new-year {
+  display: flex;
+}
+
+.tak-si-greeting {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(36px, 6.4vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  animation: tak-si-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 2.35s forwards;
+}
+html[data-season="new-year"] .tak-si-greeting {
+  font-size: clamp(28px, 4.4vw, 52px);
+  animation-delay: 3.9s;
+}
+
+.tak-si-langs {
+  margin: 0;
+  max-width: 760px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(12px, 1.25vw, 15px);
+  letter-spacing: 0.04em;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.62);
+  opacity: 0;
+  animation: tak-si-rise 0.8s ease-out 2.75s forwards;
+}
+html[data-season="new-year"] .tak-si-langs {
+  animation-delay: 4.2s;
+}
+/* Wrap between languages, never inside a phrase. */
+.tak-si-langs > span {
+  white-space: nowrap;
+}
+.tak-si-dot {
+  margin: 0 0.7em;
+  color: #5fa968;
+}
+
+.tak-si-from {
+  margin: 6px 0 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #5fa968;
+  opacity: 0;
+  animation: tak-si-rise 0.8s ease-out 3s forwards;
+}
+
+/* The year, in the logo's outline-tube style. */
+.tak-si-year {
+  margin: 0;
+  display: inline-flex;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(64px, 12vw, 150px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 2px #fffaf0;
+  filter: drop-shadow(0 0 3px rgba(255, 240, 210, 0.9)) drop-shadow(0 0 18px rgba(255, 190, 110, 0.45));
+  opacity: 0;
+  animation: tak-si-ignite 0.6s linear 2.3s forwards;
+}
+.tak-si-swap {
+  display: inline-grid;
+}
+.tak-si-swap > span {
+  grid-area: 1 / 1;
+}
+.tak-si-from-digit {
+  animation: tak-si-flicker-off 0.4s linear 3.2s forwards;
+}
+.tak-si-to-digit {
+  opacity: 0;
+  -webkit-text-stroke-color: #8fe0a0;
+  animation: tak-si-ignite 0.55s linear 3.45s forwards;
+}
+
+.tak-si-skip {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  bottom: clamp(16px, 3vw, 36px);
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  opacity: 0;
+  animation: tak-si-fade-in 0.4s ease-out 0.6s forwards;
+}
+.tak-si-skip:hover,
+.tak-si-skip:focus-visible {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* After the intro: the season stays, quietly. */
+html[data-season] .tak-nav-logo {
+  filter: drop-shadow(0 0 6px rgba(95, 169, 104, 0.55)) drop-shadow(0 0 2px rgba(255, 236, 200, 0.5));
+}
+
+.tak-season-note {
+  display: none;
+}
+html[data-season] .tak-season-note {
+  display: flex;
+}
+.tak-season-note [data-for] {
+  display: none;
+}
+html[data-season="christmas"] .tak-season-note [data-for="christmas"],
+html[data-season="new-year"] .tak-season-note [data-for="new-year"] {
+  display: inline;
+}
+
+@keyframes tak-si-to-faint {
+  to { opacity: 0.13; }
+}
+@keyframes tak-si-fade-in {
+  to { opacity: 1; }
+}
+@keyframes tak-si-current {
+  0% { opacity: 1; stroke-dashoffset: 1.07; }
+  92% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+/* Neon ignition: a stutter, then steady. */
+@keyframes tak-si-ignite {
+  0% { opacity: 0; }
+  12% { opacity: 0.85; }
+  20% { opacity: 0.15; }
+  34% { opacity: 0.95; }
+  44% { opacity: 0.4; }
+  60% { opacity: 1; }
+  70% { opacity: 0.75; }
+  100% { opacity: 1; }
+}
+@keyframes tak-si-flicker-off {
+  0% { opacity: 1; }
+  25% { opacity: 0.2; }
+  40% { opacity: 0.8; }
+  60% { opacity: 0.1; }
+  100% { opacity: 0; }
+}
+@keyframes tak-si-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tak-si-out {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes tak-si-drift {
+  to { transform: scale(1.035); }
+}

@@ -16,7 +16,7 @@ import Testimonials from "@/components/testimonials";
 import { ICONS } from "@/components/icons";
 import { PlusField, DotField, TriangleMark, Glow } from "@/components/decor";
 import FloatObject from "@/components/float-object";
-import SeasonalGreeting from "@/components/seasonal-greeting";
+import SeasonNote from "@/components/season-note";
 import { getLiveProjects, getPublishedWebsiteContent } from "@/lib/tak-api";
 import {
   problems,
@@ -60,6 +60,7 @@ export default async function Page() {
 
           <div className="relative flex items-center justify-between gap-12 py-20">
             <div className="flex flex-col items-start gap-6 text-left">
+              <SeasonNote />
               <h1 className="font-display m-0 max-w-[560px] text-4xl font-bold leading-tight md:text-[67px] md:leading-[1.1]">
                 {homeHero?.heading || "Website content is not published yet."}
               </h1>
@@ -132,10 +133,6 @@ export default async function Page() {
             depth={10}
           />
         </Section>
-
-        {/* Seasonal greeting. Renders only 15 Dec – 7 Jan (East Africa Time)
-            and removes itself afterwards; see lib/seasonal.ts. */}
-        <SeasonalGreeting />
 
         {/* Problem. Cards are 432 x 311 at a 24px gap, each centred on a lined
             icon; the reference's heading carries no green run. */}
