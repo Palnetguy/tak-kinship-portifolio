@@ -349,7 +349,7 @@ export const contactHero = {
 export const contactInfo = [
   { label: "Email", value: "info@takkinship.com", href: "mailto:info@takkinship.com" },
   { label: "Office", value: "Kakoba Division, Mbarara, Uganda" },
-  { label: "Phone", value: "+256 700 000 000", href: "tel:+256700000000" },
+  { label: "Phone", value: "+256 783 808 236", href: "tel:+256783808236" },
 ];
 
 // DEMO PLACEHOLDER testimonials (KingFizzy, 2026-08-11). The home-page
@@ -404,7 +404,7 @@ export const faqs: Faq[] = [
     question: "How can I contact TAK Kinship?",
     // PLACEHOLDER: gap G6.
     answer:
-      "Email info@takkinship.com, call +256 700 000 000, or use the form on this page. We're based in Kakoba Division, Mbarara, Uganda.",
+      "Email info@takkinship.com, call +256 783 808 236, or use the form on this page. We're based in Kakoba Division, Mbarara, Uganda.",
   },
   {
     question: "What is the project timeline for TAK Kinship?",

@@ -32,7 +32,7 @@ export type TeamMember = {
 export const teamMembers: TeamMember[] = [
   {
     name: "Tusingwire Martin",
-    role: "Founder & Team Leader",
+    role: "Founder & Chairman",
     bio: "Building TAK Kinship has been the most rewarding work of my career. What I value most is watching people on this team grow, from their first commit to leading projects of their own, and the trust our clients place in us to get their ideas right. We stay small on purpose, because it keeps us close to the work and close to each other. Every project we take on is a chance to prove that software built with real care changes what a business can do.",
     image: "/team/martin.jpg",
   },
@@ -68,11 +68,12 @@ export const teamMembers: TeamMember[] = [
   },
 ];
 
-/** Verbatim from the live site's "A word from our CEO" block. */
-export const ceo = {
-  eyebrow: "A word from our CEO",
+/** Martin's message on the About page. He is the founder and chairman, not the
+ *  CEO: the company's CEO is a separate team member, managed in the backend. */
+export const founderNote = {
+  eyebrow: "A word from our Founder & Chairman",
   name: "Tusingwire Martin",
-  role: "Founder & CEO",
+  role: "Founder & Chairman",
   image: "/team/martin.jpg",
   quote: [
     "Ultimately, TAK Kinship is about building a community. A community where technology serves humanity, where innovation has a heart, and where every step we take brings us closer to a future we can all believe in.",
