@@ -209,7 +209,7 @@ export default function SeasonIntro() {
             <p className="tak-si-greeting" lang="en">
               Merry Christmas
             </p>
-            <p className="tak-si-from">from Kakoba, Mbarara</p>
+            <p className="tak-si-from">from Mbarara</p>
             <Languages greetings={CHRISTMAS_GREETINGS} />
           </div>
 
@@ -228,7 +228,7 @@ export default function SeasonIntro() {
             <p className="tak-si-greeting" lang="en">
               Happy New Year
             </p>
-            <p className="tak-si-from">from Kakoba, Mbarara</p>
+            <p className="tak-si-from">from Mbarara</p>
             <Languages greetings={NEW_YEAR_GREETINGS} />
           </div>
         </div>

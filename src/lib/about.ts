@@ -75,6 +75,10 @@ export const founderNote = {
   name: "Tusingwire Martin",
   role: "Founder & Chairman",
   image: "/team/martin.jpg",
+  /** Shown above his quote. He is not repeated in the team grid below, so
+   *  this is where his hands-on role is told. */
+  intro:
+    "Martin founded TAK Kinship and chairs the company. He is also hands-on in the work itself, contributing to the development of the products we build and working alongside the team from idea to release.",
   quote: [
     "Ultimately, TAK Kinship is about building a community. A community where technology serves humanity, where innovation has a heart, and where every step we take brings us closer to a future we can all believe in.",
     "I'm genuinely excited about the journey ahead, and I invite you to join us in making this vision a reality. Let's build something truly meaningful, together.",
