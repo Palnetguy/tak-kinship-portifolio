@@ -23,8 +23,8 @@ export default function SeasonNote() {
           strokeLinejoin="round"
         />
       </svg>
-      <span data-for="christmas">Merry Christmas from Kakoba, Mbarara</span>
-      <span data-for="new-year">Happy New Year from Kakoba, Mbarara</span>
+      <span data-for="christmas">Merry Christmas from Mbarara</span>
+      <span data-for="new-year">Happy New Year from Mbarara</span>
       <button
         type="button"
         onClick={() => window.dispatchEvent(new Event(REPLAY_EVENT))}

@@ -41,6 +41,9 @@ export default async function Page() {
     roster.find((member) => member.name.toLowerCase().includes("martin")) ??
     null;
   const founderImage = liveFounder?.image || "";
+  // Martin has his own section above as Founder & Chairman, so the team grid
+  // does not list him a second time.
+  const team = roster.filter((member) => member !== liveFounder);
 
   return (
     <>
@@ -130,7 +133,10 @@ export default async function Page() {
                 <h2 className="font-display m-0 text-2xl font-bold tracking-tight md:text-[30px]">
                   {founderNote.name}
                 </h2>
-                <p className="m-0 mb-6 text-[13px] text-text-muted">{founderNote.role}</p>
+                <p className="m-0 mb-5 text-[13px] text-text-muted">{founderNote.role}</p>
+                <p className="m-0 mb-6 max-w-[640px] text-[15px] leading-relaxed text-text-primary">
+                  {founderNote.intro}
+                </p>
                 {founderNote.quote.map((p) => (
                   <p
                     key={p.slice(0, 24)}
@@ -173,15 +179,15 @@ export default async function Page() {
             <SectionHeading eyebrow="Our Team" maxWidth={820} mb={20}>
               The people behind the work.
             </SectionHeading>
-            {roster.length ? <p className="mx-auto mb-14 max-w-[620px] text-center text-[15px] leading-relaxed text-text-secondary">
+            {team.length ? <p className="mx-auto mb-14 max-w-[620px] text-center text-[15px] leading-relaxed text-text-secondary">
               {/* Counted, not typed. Once the roster can come from the API a
                   hardcoded "Six" is a sentence that goes wrong the first time
                   Martin hires someone. */}
               {roster.length} people in Uganda building software for the region.
               In their own words.
             </p> : null}
-            {roster.length ? <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {roster.map((m) => (
+            {team.length ? <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {team.map((m) => (
                 <article
                   key={m.name}
                   className="flex flex-col rounded-xl border border-border-subtle bg-surface p-6 tak-hover-glow"
