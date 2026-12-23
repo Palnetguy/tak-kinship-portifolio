@@ -25,6 +25,7 @@ const CLIENT_MARKS: {
 }[] = [
   { name: "Projector23", src: "/clients/projector23.png", w: 125, h: 112, invertInLight: true },
   { name: "St. Teresa Education Centre", src: "/clients/st-teresa.png", w: 103, h: 112 },
+  { name: "St. Paul's Senior Secondary School", src: "/clients/st-pauls.png", w: 82, h: 112 },
   { name: "Tasse FM", src: "/clients/tasse-fm.png", w: 112, h: 112 },
   { name: "Desn", src: "/clients/desn.png", w: 96, h: 112 },
   { name: "Telxul", src: "/clients/telxul.png", w: 398, h: 112 },
